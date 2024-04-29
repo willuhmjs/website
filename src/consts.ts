@@ -2,6 +2,7 @@ import type { Site, Metadata, Socials } from "@types";
 
 export const SITE: Site = {
   NAME: "willuhmjs",
+  GOVNAME: "William Faircloth",
   EMAIL: "will@willuhmjs.com",
   NUM_POSTS_ON_HOMEPAGE: 3,
 };
