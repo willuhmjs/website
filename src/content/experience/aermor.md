@@ -6,5 +6,4 @@ positions:
     dateEnd: "2024-08-14"
 ---
 
-* Developed multiple internal projects using ASP.NET and Blazor, including an Inventory site and a Business Development site.
-* Collaborated effectively within small teams of five interns, driving successful project outcomes.
+* Built internal ASP.NET and Blazor applications, including an inventory site and a business development site, within a five-intern team.

@@ -20,7 +20,8 @@ export function readingTime(html: string) {
   return `${readingTimeMinutes} min read`;
 }
 
-export function dateRange(startDate: Date, endDate?: Date | string): string {
+export function dateRange(startDate?: Date, endDate?: Date | string): string {
+  if (!startDate) return endDate === "Present" ? "Ongoing" : "";
   const startMonth = startDate.toLocaleString("default", { month: "long", timeZone: "UTC" });
   const startYear = startDate.getUTCFullYear().toString();
   let endMonth;

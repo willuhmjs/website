@@ -17,21 +17,16 @@ export const BLOG: Metadata = {
   DESCRIPTION: "A collection of articles on topics I am passionate about.",
 };
 
-export const PROJECTS: Metadata = {
-  TITLE: "Selected projects",
-  DESCRIPTION: "Selected projects, each one explained in plain English: what it is, who it's for, and what it does.",
-};
-
-export const EXPERIENCE: Metadata = {
-  TITLE: "Experience",
-  DESCRIPTION: "My work, education, and academic experience in systems administration and cybersecurity.",
+export const RESUME: Metadata = {
+  TITLE: "Resume",
+  DESCRIPTION: "My work, education, and projects in systems administration and cybersecurity.",
 };
 
 export const SKILLS = [
+  { LABEL: "Certifications", ITEMS: "CompTIA Security+, GIAC Foundational Cybersecurity Technologies, Microsoft Office Specialist" },
   { LABEL: "Systems", ITEMS: "Linux, Windows Server, Active Directory, PowerShell, Bash" },
-  { LABEL: "Infrastructure", ITEMS: "Ansible, Kubernetes, Harvester, Docker, Proxmox, GPU Clusters" },
-  { LABEL: "Networking & security", ITEMS: "DNS, Enterprise Networking, Firewalls, Log Monitoring, Patching & Hardening" },
-  { LABEL: "Development", ITEMS: "Python, JavaScript, Web Development, Git/GitHub" },
+  { LABEL: "Infrastructure & DevOps", ITEMS: "Ansible, Kubernetes, Harvester, Longhorn, GitOps (Fleet, Flux), GitLab CI/CD, Docker, Proxmox, DNS, GPU Clusters" },
+  { LABEL: "Development", ITEMS: "TypeScript, SvelteKit, Rust, Python, JavaScript, Web Development, Git/GitHub" },
   { LABEL: "Languages", ITEMS: "English, German" },
 ];
 

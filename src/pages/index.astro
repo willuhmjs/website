@@ -15,13 +15,13 @@ const blog = (await getCollection("blog"))
   .slice(0,SITE.NUM_POSTS_ON_HOMEPAGE);
 
 const experience = (await getCollection("experience"))
-  .filter(entry => entry.data.positions.some(p => p.dateEnd === "Present"))
+  .filter(entry => !entry.data.isProject && entry.data.positions.some(p => p.dateEnd === "Present"))
   .sort((a, b) => {
     if (a.data.isSchool && !b.data.isSchool) return 1;
     if (!a.data.isSchool && b.data.isSchool) return -1;
-    const aDate = a.data.positions[a.data.positions.length - 1].dateStart.valueOf();
-    const bDate = b.data.positions[b.data.positions.length - 1].dateStart.valueOf();
-    return bDate - aDate;
+    const aDate = a.data.positions[a.data.positions.length - 1].dateStart ?? new Date(0);
+    const bDate = b.data.positions[b.data.positions.length - 1].dateStart ?? new Date(0);
+    return bDate.valueOf() - aDate.valueOf();
   })
 
 const pgp = PGP_KEYS.find(key => key.status === "current");
@@ -46,7 +46,9 @@ const spaced = (fpr: string) => fpr.replace(/(.{4})/g, "$1 ").trim();
         </article>
         {pgp && (
           <div class="animate space-y-2">
-            <p>For secure email, encrypt to my PGP key:</p>
+            <p>
+              For secure email, write to <Link href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</Link> and encrypt to my PGP key:
+            </p>
             <Link href="/pgp/pubkey.asc" download>{spaced(pgp.fingerprint)}</Link>
             <p>
               Posts are signed; verify them with the signatures in the{" "}
@@ -80,8 +82,8 @@ const spaced = (fpr: string) => fpr.replace(/(.{4})/g, "$1 ").trim();
           <h5 class="font-semibold text-black dark:text-white">
             Active work & education
           </h5>
-          <Link href="/experience">
-            See all experience
+          <Link href="/resume">
+            See full resume
           </Link>
         </div>
         <ul class="flex flex-col space-y-4">

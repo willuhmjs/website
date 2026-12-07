@@ -23,7 +23,13 @@ type Position = CollectionEntry<"experience">["data"]["positions"][number];
           </div>
         )}
         <div class="text-sm opacity-75 flex align-center gap-1 subtitle">
-          {entry.data.isSchool ? <Icon name="mdi:school-outline" class="w-4 h-4 inline-block" /> : <Icon name="mdi:badge-account-horizontal-outline" class="w-4 h-4 inline-block" />}
+          {entry.data.isSchool ? (
+            <Icon name="mdi:school-outline" class="w-4 h-4 inline-block" />
+          ) : entry.data.isProject ? (
+            <Icon name="mdi:hammer-wrench" class="w-4 h-4 inline-block" />
+          ) : (
+            <Icon name="mdi:badge-account-horizontal-outline" class="w-4 h-4 inline-block" />
+          )}
           <span set:html={position.subtitle}/>
         </div>
         {!entry.data.isSchool && (

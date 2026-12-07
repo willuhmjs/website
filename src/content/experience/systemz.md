@@ -2,17 +2,16 @@
 org: "ODU Computer Science"
 positions:
   - subtitle: "IT Consultant"
-    dateStart: "2024-09-13"
+    dateStart: "2024-08-01"
     dateEnd: "2025-05-01"
   - subtitle: "System Administrator"
     dateStart: "2025-05-01"
     dateEnd: "Present"
 ---
 
-* Manage IT infrastructure for the ODU CS Department across two buildings on two campuses, serving as the department's dedicated ITS for all faculty, staff, and students.
-* Administer 100+ Linux and Windows servers, Active Directory, networking equipment, and CS Open Labs for 2,000+ active users.
-* Automate configuration and deployment with Ansible, and run Kubernetes and Harvester environments.
-* Plan and carry out server migrations and OS upgrades, and triage and resolve production outages.
-* Support security operations: patching and hardening, log monitoring, access and identity management, and firewall rules.
-* Maintain mirror.cs.odu.edu, serving ~2TB of open-source software data daily.
-* Promoted from Consultant to Systems Administrator for strong skills in full-stack web development, DevOps, and Kubernetes.
+* Engineer and operate production infrastructure and custom software for the Computer Science department, supporting 100+ servers and 2,000+ active users.
+* Design and ship full-stack custom web and desktop applications in TypeScript (SvelteKit), Python, and Rust to meet production needs.
+* Build GitLab CI pipelines and Fleet-driven GitOps workflows that containerize applications and deploy them to Kubernetes through automated releases.
+* Manage Kubernetes and Harvester environments, including ingress, secrets, and cluster upgrades, with Longhorn persistent storage, keeping services available through migrations and OS upgrades.
+* Automate configuration management and provisioning of Linux and Windows servers with Ansible, replacing manual, repeatable tasks.
+* As IT Consultant, delivered technical support and training to staff while optimizing Linux and Windows server operations with faculty.

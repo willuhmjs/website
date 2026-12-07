@@ -17,10 +17,11 @@ export const experience = defineCollection({
   schema: z.object({
     org: z.string(),
     isSchool: z.boolean().default(false),
+    isProject: z.boolean().default(false),
     positions: z.array(
       z.object({
         subtitle: z.string(),
-        dateStart: z.coerce.date(),
+        dateStart: z.coerce.date().optional(),
         dateEnd: z.union([z.coerce.date(), z.enum(["Present"])]),
       }),
     ),
