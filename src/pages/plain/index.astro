@@ -1,0 +1,91 @@
+---
+import { getCollection } from "astro:content";
+import PlainLayout from "@layouts/PlainLayout.astro";
+import { SITE, HOME, SOCIALS, INTRO } from "@consts";
+import { dateRange, formatDate } from "@lib/utils";
+import { stripHtml } from "@lib/plain";
+import { PGP_KEYS } from "@pgp";
+
+const posts = (await getCollection("blog"))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+
+const experience = (await getCollection("experience"))
+  .filter(entry => !entry.data.isProject && entry.data.positions.some(p => p.dateEnd === "Present"))
+  .sort((a, b) => {
+    if (a.data.isSchool && !b.data.isSchool) return 1;
+    if (!a.data.isSchool && b.data.isSchool) return -1;
+    const aDate = a.data.positions[a.data.positions.length - 1].dateStart ?? new Date(0);
+    const bDate = b.data.positions[b.data.positions.length - 1].dateStart ?? new Date(0);
+    return bDate.valueOf() - aDate.valueOf();
+  });
+
+const pgp = PGP_KEYS.find(key => key.status === "current");
+---
+
+<PlainLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <h1>Hi, I'm Will!</h1>
+  <p>{INTRO}</p>
+
+  {pgp && (
+    <section>
+      <h2>PGP</h2>
+      <p>
+        For secure email, write to <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a> and encrypt to my PGP key:{" "}
+        <a href="/pgp/willfaircloth.asc">{pgp.fingerprint}</a>. Posts are signed; verify them with the
+        signatures in the <a href="https://github.com/willuhmjs/website/tree/main/public/pgp/signed">GitHub repo</a>.
+      </p>
+    </section>
+  )}
+
+  <section>
+    <h2>Latest posts</h2>
+    {posts.length > 0 ? (
+      <ul class="postlist">
+        {posts.map(post => (
+          <li>
+            <a href={`/plain/blog/${post.id}/`}>{post.data.title}</a>{" "}
+            <span class="meta">{formatDate(post.data.date)}</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>No posts yet.</p>
+    )}
+    <p><a href="/plain/blog/">See all posts</a></p>
+  </section>
+
+  <section>
+    <h2>Active work &amp; education</h2>
+    {experience.length > 0 ? (
+      <ul>
+        {experience.map(entry => (
+          <li>
+            <strong>{entry.data.org}</strong>
+            <ul>
+              {entry.data.positions.map(position => (
+                <li>
+                  {stripHtml(position.subtitle)} — <span class="meta">{dateRange(position.dateStart, position.dateEnd)}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>No active work or education.</p>
+    )}
+    <p><a href="/plain/resume/">See full resume</a></p>
+  </section>
+
+  <section>
+    <h2>Contact me</h2>
+    <p>
+      Feel free to contact me through social media or email:
+      {" "}{SOCIALS.map((social, i) => (
+        <>{i > 0 && " / "}<a href={social.HREF}>{social.NAME}</a></>
+      ))} / <a href="/plain/pgp/">pgp</a>.
+    </p>
+  </section>
+</PlainLayout>

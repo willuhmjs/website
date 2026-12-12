@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from "astro:content";
+import PlainLayout from "@layouts/PlainLayout.astro";
+import { RESUME, SKILLS } from "@consts";
+import { dateRange } from "@lib/utils";
+import { stripHtml } from "@lib/plain";
+
+const collection = (await getCollection("experience"))
+  .sort((a, b) => {
+    const aDate = a.data.positions[a.data.positions.length - 1].dateEnd;
+    const bDate = b.data.positions[b.data.positions.length - 1].dateEnd;
+    if (aDate === "Present") return -1;
+    if (bDate === "Present") return 1;
+    return bDate.valueOf() - aDate.valueOf();
+  });
+
+const experience = await Promise.all(
+  collection.map(async (item) => {
+    const { Content } = await render(item);
+    return { ...item, Content };
+  })
+);
+
+type Exp = (typeof experience)[number];
+let education: Exp[] = [];
+let work: Exp[] = [];
+let projects: Exp[] = [];
+
+experience.forEach(exp => {
+  if (exp.data.isSchool) return education.push(exp);
+  if (exp.data.isProject) return projects.push(exp);
+  work.push(exp);
+});
+
+const sections = [
+  { heading: "Education", entries: education },
+  { heading: "Work", entries: work },
+  { heading: "Projects", entries: projects },
+].filter(section => section.entries.length > 0);
+---
+
+<PlainLayout title={RESUME.TITLE} description={RESUME.DESCRIPTION}>
+  <h1>Resume</h1>
+  {sections.map(section => (
+    <section>
+      <h2>{section.heading}</h2>
+      <ul>
+        {section.entries.map(entry => (
+          <li>
+            <strong>{entry.data.org}</strong>
+            <ul>
+              {entry.data.positions.map(position => (
+                <li>
+                  {stripHtml(position.subtitle)} — <span class="meta">{dateRange(position.dateStart, position.dateEnd)}</span>
+                </li>
+              ))}
+            </ul>
+            <div>
+              <entry.Content />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section>
+    <h2>Skills</h2>
+    <ul>
+      {SKILLS.map(skill => (
+        <li>
+          <strong>{skill.LABEL}:</strong> {skill.ITEMS}
+        </li>
+      ))}
+    </ul>
+  </section>
+</PlainLayout>

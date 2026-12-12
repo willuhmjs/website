@@ -1,0 +1,30 @@
+---
+import PlainLayout from "@layouts/PlainLayout.astro";
+import { PGP_KEYS } from "@pgp";
+
+const current = PGP_KEYS.find(key => key.status === "current");
+const archived = PGP_KEYS.filter(key => key !== current);
+const status = (key: (typeof PGP_KEYS)[number]) =>
+  key === current ? "current" : key.status;
+---
+
+<PlainLayout title="PGP" description="My PGP public key.">
+  <h1>PGP</h1>
+  {PGP_KEYS.map(key => (
+    <section>
+      <h2>{status(key)} — {key.fingerprint.slice(-16)}</h2>
+      <p class="meta">
+        Created {key.created}{key.expires ? ` · expires ${key.expires}` : ""}
+      </p>
+      <p>
+        Download:{" "}
+        <a href={key === current ? "/pgp/willfaircloth.asc" : `/pgp/${key.fingerprint}.asc`}>
+          {key === current ? "willfaircloth.asc" : `${key.fingerprint}.asc`}
+        </a>
+      </p>
+    </section>
+  ))}
+  {archived.length === 0 && (
+    <p class="meta">Signatures made with older keys list their keys here once retired.</p>
+  )}
+</PlainLayout>

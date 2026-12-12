@@ -1,0 +1,43 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import PlainLayout from "@layouts/PlainLayout.astro";
+import { readingTime, formatDate } from "@lib/utils";
+import { existsSync } from "node:fs";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog"))
+    .filter(post => !post.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: post,
+  }));
+}
+type Props = CollectionEntry<"blog">;
+
+const post = Astro.props;
+const { Content } = await render(post);
+
+const sourceExt = post.filePath?.split(".").pop() ?? "mdx";
+const signed = existsSync(`public/pgp/signed/${post.id}.${sourceExt}.asc`);
+---
+
+<PlainLayout title={post.data.title} description={post.data.description}>
+  <p><a href="/plain/blog/">&larr; Back to blog</a></p>
+  <h1>{post.data.title}</h1>
+  <p class="meta">
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    {post.body && <> &bull; {readingTime(post.body)}</>}
+  </p>
+  <article>
+    <Content />
+  </article>
+  {signed && (
+    <p class="meta">
+      Signed with PGP:{" "}
+      <a href={`/pgp/signed/${post.id}.${sourceExt}.asc`}>signature</a> /{" "}
+      <a href={`/pgp/signed/${post.id}.${sourceExt}`}>source</a> /{" "}
+      <a href="/plain/pgp/">public key</a>
+    </p>
+  )}
+</PlainLayout>

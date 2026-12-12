@@ -1,0 +1,32 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import { SITE } from "@consts";
+import { PGP_KEYS, type PgpKey } from "@pgp";
+
+const current = PGP_KEYS.find(key => key.status === "current");
+const archived = PGP_KEYS.filter(key => key !== current);
+const exp = (key: PgpKey) => (key.expires ? ` [expires: ${key.expires}]` : "");
+---
+
+<PageLayout title="PGP" description="My PGP public key.">
+  <Container>
+    <div class="animate space-y-8">
+      {[current, ...archived].filter(Boolean).map(key => (
+        <div class:list={["space-y-3", key !== current && "opacity-50"]}>
+          <pre class="overflow-x-auto rounded-lg border border-black/15 bg-black/5 p-4 text-xs leading-relaxed text-black dark:border-white/20 dark:bg-white/5 dark:text-white"><code>pub   ed25519 {key.created} [C]{exp(key)}
+      {key.fingerprint}
+uid                      William Faircloth &lt;{SITE.EMAIL}&gt;{key.signingSubkey && `
+sub   ed25519 ${key.created} [S]${exp(key)}
+      ${key.signingSubkey}`}{key.encryptionSubkey && `
+sub   cv25519 ${key.created} [E]${exp(key)}
+      ${key.encryptionSubkey}`}</code></pre>
+          <Link href={key === current ? "/pgp/willfaircloth.asc" : `/pgp/${key.fingerprint}.asc`} download>
+            download {key === current ? "willfaircloth.asc" : `${key.fingerprint.slice(-16)}.asc`}
+          </Link>
+        </div>
+      ))}
+    </div>
+  </Container>
+</PageLayout>

@@ -1,0 +1,91 @@
+---
+import { SITE } from "@consts";
+import { prettyPath } from "@lib/plain";
+
+type Props = {
+  title: string;
+  description: string;
+};
+
+const { title, description } = Astro.props;
+
+// Every plain page maps 1:1 to a pretty page; the pretty page is canonical,
+// and each plain page links back to it ("full version").
+const pretty = prettyPath(Astro.url.pathname);
+const canonicalURL = new URL(prettyPath(Astro.url.pathname), Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} | {SITE.NAME}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.NAME} href={new URL("rss.xml", Astro.site)} />
+    <style is:inline>
+      /* Deliberately tiny and conservative: system fonts only, no scripts,
+         no webfonts, no transitions — only basic CSS any old browser speaks. */
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0 auto;
+        max-width: 42rem;
+        padding: 1.5rem 1rem 4rem;
+        background: #fafaf9;
+        color: #292524;
+        font: 1rem/1.7 ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #1c1917; color: #e7e5e4; }
+      }
+      h1, h2, h3, h4, nav, footer, th {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+      h2 { font-size: 1.15rem; margin: 2.5rem 0 0.75rem; }
+      a { color: inherit; text-underline-offset: 0.15em; }
+      header { border-bottom: 1px solid rgba(41, 37, 36, 0.25); padding-bottom: 0.75rem; }
+      @media (prefers-color-scheme: dark) {
+        header { border-bottom-color: rgba(231, 229, 228, 0.25); }
+      }
+      nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+      .note { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.7; }
+      main { margin-top: 2rem; }
+      ul { padding-left: 1.25rem; }
+      .postlist { list-style: none; padding-left: 0; }
+      .postlist li { margin: 0.5rem 0; }
+      .meta { font-size: 0.9rem; opacity: 0.7; font-family: ui-sans-serif, system-ui, sans-serif; }
+      pre, code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+      }
+      pre { background: rgba(128, 128, 128, 0.15); padding: 0.75rem; overflow-x: auto; }
+      blockquote { border-left: 3px solid currentColor; opacity: 0.85; margin-left: 0; padding-left: 1rem; }
+      img { max-width: 100%; height: auto; }
+      footer { margin-top: 4rem; font-size: 0.85rem; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/plain/">{SITE.NAME}</a>
+        <a href="/plain/blog/">blog</a>
+        <a href="/plain/resume/">resume</a>
+        <a href="/plain/pgp/">pgp</a>
+        <a href={pretty}>full version</a>
+      </nav>
+      <p class="note">Plain version — text and links only, no scripts, no webfonts.</p>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>
+        &copy; {new Date().getFullYear()} {SITE.GOVNAME}
+        {` · `}<a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>
+        {` · `}<a href={pretty}>full version</a>
+      </p>
+    </footer>
+  </body>
+</html>
