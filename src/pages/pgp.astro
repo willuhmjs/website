@@ -17,7 +17,7 @@ const exp = (key: PgpKey) => (key.expires ? ` [expires: ${key.expires}]` : "");
         <div class:list={["space-y-3", key !== current && "opacity-50"]}>
           <pre class="overflow-x-auto rounded-lg border border-black/15 bg-black/5 p-4 text-xs leading-relaxed text-black dark:border-white/20 dark:bg-white/5 dark:text-white"><code>pub   ed25519 {key.created} [C]{exp(key)}
       {key.fingerprint}
-uid                      William Faircloth &lt;{SITE.EMAIL}&gt;{key.signingSubkey && `
+uid                      William Faircloth &lt;{key.email ?? SITE.EMAIL}&gt;{key.signingSubkey && `
 sub   ed25519 ${key.created} [S]${exp(key)}
       ${key.signingSubkey}`}{key.encryptionSubkey && `
 sub   cv25519 ${key.created} [E]${exp(key)}

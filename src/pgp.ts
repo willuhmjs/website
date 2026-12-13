@@ -4,6 +4,7 @@ export type PgpKey = {
   expires?: string;
   status: "current" | "expired" | "revoked";
   note?: string;
+  email?: string;
   signingSubkey?: string;
   encryptionSubkey?: string;
 };
@@ -14,11 +15,12 @@ export type PgpKey = {
 // The current key is also served at the stable URL /pgp/pubkey.asc.
 export const PGP_KEYS: PgpKey[] = [
   {
-    fingerprint: "44DBE27ADDAE813D8621FADC367F34373E6DA64B",
-    created: "2026-10-26",
-    expires: "2028-10-25",
+    fingerprint: "9788537D8720C6768B1F903601D3E754C573B510",
+    created: "2026-12-13",
+    expires: "2030-12-13",
     status: "current",
-    signingSubkey: "F9AA45838988ACD10DF40BA261F16B3A2734AED9",
-    encryptionSubkey: "E83E97D0B836EF117ADD9409251677025A575EBC",
+    email: "will@willuhmjs.com",
+    signingSubkey: "961FA1862A8625FF21F5F28B4987466C4E559A18",
+    encryptionSubkey: "7150A8E617AD048DA96E86E95F794A9C45D296D6",
   },
 ];
