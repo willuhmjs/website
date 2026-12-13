@@ -22,8 +22,8 @@ sub   ed25519 ${key.created} [S]${exp(key)}
       ${key.signingSubkey}`}{key.encryptionSubkey && `
 sub   cv25519 ${key.created} [E]${exp(key)}
       ${key.encryptionSubkey}`}</code></pre>
-          <Link href={key === current ? "/pgp/pubkey.asc" : `/pgp/${key.fingerprint}.asc`} download>
-            download {key === current ? "pubkey.asc" : `${key.fingerprint.slice(-16)}.asc`}
+          <Link href={key === current ? "/pgp/willfaircloth.asc" : `/pgp/${key.fingerprint}.asc`} download>
+            download {key === current ? "willfaircloth.asc" : `${key.fingerprint.slice(-16)}.asc`}
           </Link>
         </div>
       ))}

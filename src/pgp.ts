@@ -12,7 +12,7 @@ export type PgpKey = {
 // Newest first. Armored public keys live at /pgp/<FINGERPRINT>.asc (public/pgp/)
 // and are never deleted: when a key expires or is replaced, flip its status here
 // instead, so signatures made while it was valid stay verifiable.
-// The current key is also served at the stable URL /pgp/pubkey.asc.
+// The current key is also served at the stable URL /pgp/willfaircloth.asc.
 export const PGP_KEYS: PgpKey[] = [
   {
     fingerprint: "9788537D8720C6768B1F903601D3E754C573B510",
