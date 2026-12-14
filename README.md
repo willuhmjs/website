@@ -10,18 +10,23 @@ MIT-licensed, and the upstream notice is preserved in `LICENSE-astro-nano`. Than
 Everything here follows the model I'd rather live in: knowledge wants to be copied, and copies
 should stay free.
 
-- **Site code** — everything except `src/content/blog/` — is **GNU GPL v3 or later** (see
-  `LICENSE`).
+- **Site code** (programs: `.ts`, `.astro`, configs, scripts) is **GNU AGPL v3 or later**
+  (see `LICENSE`; SPDX headers mark every source file). AGPL rather than GPL because a website
+  is never "distributed" — without §13, a fork could run a modified copy publicly and owe
+  nothing back.
 
   > Copyright (C) 2026 William Faircloth <https://willuhmjs.com>
   >
   > This program is free software: you can redistribute it and/or modify it under the terms of
-  > the GNU General Public License as published by the Free Software Foundation, either version
-  > 3 of the License, or (at your option) any later version.
+  > the GNU Affero General Public License as published by the Free Software Foundation, either
+  > version 3 of the License, or (at your option) any later version.
 
-- **Blog posts** (`src/content/blog/`) are **CC BY-SA 4.0**. Repost, translate, remix — with
-  attribution, and your derivative under the same license.
-- **Upstream template** stays MIT, © Mark Horn (`LICENSE-astro-nano`).
+- **Everything else creative** — blog prose, site design, CSS, layout, images — is
+  **CC BY-SA 4.0**, except where otherwise noted. Repost, translate, remix — with attribution,
+  and your derivative under the same license.
+
+- **Upstream template** stays MIT, © Mark Horn (`LICENSE-astro-nano`); its code is redistributed
+  here as part of this AGPL work, which MIT permits, with his notice preserved in credit.
 
 ## "Is this really his?"
 

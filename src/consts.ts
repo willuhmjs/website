@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2024-2026 William Faircloth and astro-nano contributors
 import type { Site, Metadata, Socials } from "@types";
 
 export const SITE: Site = {

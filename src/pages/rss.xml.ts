@@ -1,6 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2024-2026 William Faircloth and astro-nano contributors
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
-import { HOME } from "@consts";
+import { HOME, SITE } from "@consts";
 
 type Context = {
   site: string | URL;
@@ -49,12 +51,19 @@ export async function GET(context: Context) {
     site: context.site,
     items: items.map((item) => {
       const link = `/${item.collection}/${item.id}/`;
+      const url = `${String(context.site).replace(/\/+$/, "")}${link}`;
+      const notice =
+        `<p><small>&copy; ${item.data.date.getUTCFullYear()} ${SITE.GOVNAME}. ` +
+        `Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: ` +
+        `copy, redistribute, translate, and adapt freely with attribution and share-alike. ` +
+        `Original: <a href="${url}">${url}</a>.</small></p>`;
       return {
         title: item.data.title,
         description: item.data.description,
-        content: flattenHighlighting(
-          absolutize(item.rendered?.html ?? item.body, link, context.site),
-        ),
+        content:
+          flattenHighlighting(
+            absolutize(item.rendered?.html ?? item.body, link, context.site),
+          ) + notice,
         pubDate: item.data.date,
         link,
       };
