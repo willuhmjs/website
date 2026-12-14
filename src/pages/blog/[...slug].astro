@@ -7,6 +7,10 @@ import { readingTime } from "@lib/utils";
 import BackToPrev from "@components/BackToPrev.astro";
 import Link from "@components/Link.astro";
 import { isSigned } from "@lib/signed";
+import { PGP_KEYS } from "@pgp";
+
+const pgp = PGP_KEYS.find((key) => key.status === "current");
+const spacedFingerprint = pgp?.fingerprint.replace(/(.{4})/g, "$1 ").trim();
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -60,5 +64,21 @@ const signed = isSigned(post);
         <Link href="/pgp">public key</Link>
       </div>
     )}
+    <div class="animate mt-10 space-y-2 border-t border-black/15 pt-6 text-sm dark:border-white/20">
+      <p>
+        This article is licensed under{" "}
+        <Link href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Link>: copy,
+        redistribute, translate, and adapt it freely, as long as you credit me and license your
+        derivatives the same way.
+      </p>
+      {pgp && (
+        <p>
+          The canonical, authentic copy of everything I publish lives at willuhmjs.com and is
+          signed under my PGP key <span class="font-mono text-xs">{spacedFingerprint}</span> (
+          <Link href="/pgp">public key</Link>). A copy that does not verify against that key is
+          not mine.
+        </p>
+      )}
+    </div>
   </Container>
 </PageLayout>
