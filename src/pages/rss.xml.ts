@@ -16,6 +16,26 @@ function absolutize(html: string, postUrl: string, site: string | URL) {
     .replace(/src="\//g, `src="${base}/`);
 }
 
+// Feed readers never run the site stylesheet, so Shiki's dark-mode custom
+// properties (--shiki-dark*) are dead markup here, and strict reader
+// sanitizers may drop a whole style attribute that contains them. With older
+// Shiki markup the light colors are --shiki-light* variables too; flatten
+// those to concrete properties (preferring them as the light theme), then
+// strip any leftover dark variables. The site's own markup is untouched, so
+// its dark-mode highlighting keeps working.
+function flattenHighlighting(html: string) {
+  return html
+    .replace(/style="([^"]*--shiki-light[^"]*)"/g, (_, style: string) => {
+      const props: string[] = [];
+      for (const [, suffix, value] of style.matchAll(/--shiki-light(-\w[\w-]*)?\s*:\s*([^;]+)/g)) {
+        const prop = suffix === "-bg" ? "background-color" : suffix ? suffix.slice(1) : "color";
+        props.push(`${prop}:${value.trim()}`);
+      }
+      return `style="${props.join(";")}"`;
+    })
+    .replace(/--shiki-dark[\w-]*\s*:\s*[^;"]*;?\s*/g, "");
+}
+
 export async function GET(context: Context) {
   const blog = (await getCollection("blog")).filter((post) => !post.data.draft);
 
@@ -32,7 +52,9 @@ export async function GET(context: Context) {
       return {
         title: item.data.title,
         description: item.data.description,
-        content: absolutize(item.rendered?.html ?? item.body, link, context.site),
+        content: flattenHighlighting(
+          absolutize(item.rendered?.html ?? item.body, link, context.site),
+        ),
         pubDate: item.data.date,
         link,
       };
