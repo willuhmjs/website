@@ -1,6 +1,6 @@
 ---
 title: "Running a Single-Node Kubernetes Homelab"
-description: "For years I assumed Kubernetes was overkill for a single-node homelab. Here is why I was wrong, and what K3s, GitOps, and a modest OptiPlex replaced."
+description: "I used to use Docker Compose, but now I run K3s, and it has made things a lot easier."
 date: 2026-12-14
 ---
 
