@@ -14,14 +14,15 @@ import BackToTop from "@components/BackToTop.astro";
       </div>
     </div>
     <div class="flex justify-between items-center">
-      <div class="flex flex-wrap items-baseline gap-x-1.5">
-        <span>&copy; {new Date().getFullYear()} {SITE.GOVNAME}</span>
-        <span class="text-black/40 dark:text-white/40">·</span>
-        <a class="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/">posts CC BY-SA 4.0</a>
-        <span class="text-black/40 dark:text-white/40">·</span>
-        <a class="underline underline-offset-2" href="https://github.com/willuhmjs/website/blob/main/LICENSE">site code AGPL-3.0</a>
-        <span class="text-black/40 dark:text-white/40">·</span>
-        <span>except where noted</span>
+      <div class="text-sm">
+        <div>&copy; {new Date().getFullYear()} {SITE.GOVNAME}</div>
+        <div class="mt-1 flex flex-wrap items-center gap-x-1.5 text-black/60 dark:text-white/60">
+          <a class="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/">posts CC BY-SA 4.0</a>
+          <span class="text-black/40 dark:text-white/40">·</span>
+          <a class="underline underline-offset-2" href="https://github.com/willuhmjs/website/blob/main/LICENSE">site code AGPL-3.0</a>
+          <span class="text-black/40 dark:text-white/40">·</span>
+          <span>except where noted</span>
+        </div>
       </div>
       <div class="flex flex-wrap gap-1 items-center">
         <button
