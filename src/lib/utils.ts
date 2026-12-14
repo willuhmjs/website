@@ -13,11 +13,22 @@ export function formatDate(date: Date) {
   }).format(date);
 }
 
-export function readingTime(html: string) {
-  const textOnly = html.replace(/<[^>]+>/g, "");
-  const wordCount = textOnly.split(/\s+/).length;
-  const readingTimeMinutes = (wordCount / 200 + 1).toFixed();
-  return `${readingTimeMinutes} min read`;
+// Average adult reading speed online, in words per minute (238 wpm is the
+// median found in reading-speed studies, popularized by Medium's estimates).
+const WORDS_PER_MINUTE = 238;
+
+export function readingTime(body: string) {
+  const text = body
+    .replace(/^---[\s\S]*?---\s*/m, " ") // frontmatter
+    .replace(/```[\s\S]*?```/g, " ") // fenced code blocks
+    .replace(/`[^`]+`/g, " ") // inline code
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ") // images
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // link URLs
+    .replace(/\[\^[^\]]*\]/g, " ") // footnote markers
+    .replace(/<[^>]+>/g, " "); // HTML tags
+  const wordCount = text.split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE));
+  return `${minutes} min read`;
 }
 
 export function dateRange(startDate?: Date, endDate?: Date | string): string {
