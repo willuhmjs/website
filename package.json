@@ -1,7 +1,14 @@
 {
-  "name": "astro-nano",
+  "name": "website",
   "type": "module",
   "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "author": "William Faircloth <will@willuhmjs.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/willuhmjs/website.git"
+  },
   "scripts": {
     "dev": "astro dev",
     "dev:network": "astro dev --host",

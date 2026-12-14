@@ -1,22 +1,3 @@
-The site source (everything except the blog prose under src/content/blog/) is
-licensed under the GNU GPL v3 or later; the canonical copy lives at
-https://github.com/willuhmjs/website.
-
-Copyright (C) 2026 William Faircloth <https://willuhmjs.com>
-
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later
-version.
-
-This program incorporates portions derived from astro-nano by Mark Horn, which
-remains available under its original MIT license; see LICENSE.upstream.txt.
-
-Blog prose under src/content/blog/ is NOT covered by this license; it is
-licensed under CC BY-SA 4.0 (see README.md).
-
---------------------------------------------------------------------------------
-
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
