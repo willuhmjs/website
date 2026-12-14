@@ -39,9 +39,11 @@ type Position = CollectionEntry<"experience">["data"]["positions"][number];
         )}
       </div>
     ))}
-    <article class="prose dark:prose-invert max-w-none">
-      {entry.Content && <entry.Content />}
-    </article>
+    {entry.Content && (
+      <article>
+        <entry.Content />
+      </article>
+    )}
   </li>
   
   <style>
