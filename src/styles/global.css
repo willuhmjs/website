@@ -52,7 +52,7 @@ header {
 }
 
 main {
-  @apply flex-1 py-32;
+  @apply flex-1 pt-32 pb-16;
 }
 
 footer {
@@ -90,9 +90,9 @@ article {
 }
 
 html #back-to-top {
-  @apply opacity-0 pointer-events-none;
+  @apply hidden;
 }
 
 html.scrolled #back-to-top {
-  @apply opacity-100 pointer-events-auto;
+  @apply inline-flex;
 }

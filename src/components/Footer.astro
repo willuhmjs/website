@@ -8,12 +8,11 @@ import BackToTop from "@components/BackToTop.astro";
 
 <footer class="animate">
   <Container>
-    <div class="relative">
-      <div class="absolute right-0 -top-14">
+    <div class="flex flex-col gap-3">
+      <div class="flex justify-end">
         <BackToTop />
       </div>
-    </div>
-    <div class="flex justify-between items-center">
+      <div class="flex justify-between items-center">
       <div class="text-sm">
         <div>&copy; {new Date().getFullYear()} {SITE.GOVNAME}</div>
         <div class="mt-1 flex flex-wrap items-center gap-x-1.5 text-black/60 dark:text-white/60">
@@ -95,6 +94,7 @@ import BackToTop from "@components/BackToTop.astro";
             <line x1="12" y1="17" x2="12" y2="21"></line>
           </svg>
         </button>
+      </div>
       </div>
     </div>
   </Container>
