@@ -15,9 +15,10 @@ export function formatDate(date: Date) {
   }).format(date);
 }
 
-// Average adult reading speed online, in words per minute (238 wpm is the
-// median found in reading-speed studies, popularized by Medium's estimates).
-const WORDS_PER_MINUTE = 238;
+// Reading speed estimate, in words per minute. Calibrated against a timed
+// read-through of a real post (1,435 words in 4:45–5:00 ≈ 300 wpm) rather
+// than the ~238 wpm median from general-population reading studies.
+const WORDS_PER_MINUTE = 300;
 
 export function readingTime(body: string) {
   const text = body
