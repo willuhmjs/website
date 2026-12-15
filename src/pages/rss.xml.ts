@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2024-2026 William Faircloth and astro-nano contributors
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
-import { HOME, SITE } from "@consts";
+import { SITE } from "@consts";
 
 type Context = {
   site: string | URL;
@@ -46,8 +46,9 @@ export async function GET(context: Context) {
   );
 
   return rss({
-    title: HOME.TITLE,
-    description: HOME.DESCRIPTION,
+    title: "William Faircloth's Blog",
+    description:
+      "The blog of William Faircloth — a cybersecurity student and systems administrator at Old Dominion University, writing about systems administration, cybersecurity, and topics he is passionate about.",
     site: context.site,
     items: items.map((item) => {
       const link = `/${item.collection}/${item.id}/`;
