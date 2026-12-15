@@ -16,9 +16,9 @@ export function formatDate(date: Date) {
 }
 
 // Reading speed estimate, in words per minute. Calibrated against a timed
-// read-through of a real post (1,435 words in 4:45–5:00 ≈ 300 wpm) rather
-// than the ~238 wpm median from general-population reading studies.
-const WORDS_PER_MINUTE = 300;
+// read-through of a real post (1,435 words in 4:45–5:00 ≈ 300 wpm) with a
+// small buffer for slower readers; the general-population median is ~238 wpm.
+const WORDS_PER_MINUTE = 275;
 
 export function readingTime(body: string) {
   const text = body
