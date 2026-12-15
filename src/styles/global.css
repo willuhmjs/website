@@ -81,13 +81,22 @@ article {
   }
 }
 
-.animate {
+/* Only hide-then-reveal content when JS is running (see the no-js class in
+   PageLayout.astro); without JS the content simply stays visible. */
+html:not(.no-js) .animate {
   @apply opacity-0 translate-y-3;
   @apply transition-all duration-700 ease-out;
 }
 
-.animate.show {
+html:not(.no-js) .animate.show {
   @apply opacity-100 translate-y-0;
+}
+
+/* Theme controls need JS to work; hide them when JS is off. */
+html.no-js #light-theme-button,
+html.no-js #dark-theme-button,
+html.no-js #system-theme-button {
+  @apply hidden;
 }
 
 html #back-to-top {
