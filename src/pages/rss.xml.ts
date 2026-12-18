@@ -63,7 +63,7 @@ export async function GET(context: Context) {
         description: item.data.description,
         content:
           flattenHighlighting(
-            absolutize(item.rendered?.html ?? item.body, link, context.site),
+            absolutize(item.rendered?.html ?? item.body ?? "", link, context.site),
           ) + notice,
         pubDate: item.data.date,
         link,

@@ -9,13 +9,14 @@ import { PGP_KEYS, type PgpKey } from "@pgp";
 
 const current = PGP_KEYS.find(key => key.status === "current");
 const archived = PGP_KEYS.filter(key => key !== current);
+const all = current ? [current, ...archived] : archived;
 const exp = (key: PgpKey) => (key.expires ? ` [expires: ${key.expires}]` : "");
 ---
 
 <PageLayout title="PGP" description="My PGP public key.">
   <Container>
     <div class="animate space-y-8">
-      {[current, ...archived].filter(Boolean).map(key => (
+      {all.map(key => (
         <div class:list={["space-y-3", key !== current && "opacity-50"]}>
           <pre class="overflow-x-auto rounded-lg border border-black/15 bg-black/5 p-4 text-xs leading-relaxed text-black dark:border-white/20 dark:bg-white/5 dark:text-white"><code>pub   ed25519 {key.created} [C]{exp(key)}
       {key.fingerprint}
